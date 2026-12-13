@@ -72,6 +72,14 @@ def search_events(
     min_price: Decimal | None = None,
     max_price: Decimal | None = None,
 ):
+    for filter_name, filter_value in (
+        ("date_from", date_from),
+        ("date_to", date_to),
+    ):
+        if filter_value is not None and (
+            filter_value.tzinfo is None or filter_value.utcoffset() is None
+        ):
+            raise ValueError(f"{filter_name} must include a timezone")
     if date_from is not None and date_to is not None and date_from > date_to:
         raise ValueError("date_from must be earlier than or equal to date_to")
     if min_price is not None and max_price is not None and min_price > max_price:

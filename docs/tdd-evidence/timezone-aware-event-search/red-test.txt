@@ -1,0 +1,57 @@
+RED test execution
+Date: 2026-12-13
+Working directory: backend
+Command: .\.venv\Scripts\python.exe -m pytest tests/test_events.py::test_event_search_rejects_timezone_naive_date_filters -q
+Exit code: 1
+
+Actual output:
+FF                                                                       [100%]
+================================== FAILURES ===================================
+______ test_event_search_rejects_timezone_naive_date_filters[date_from] _______
+
+event_client = (<starlette.testclient.TestClient object at 0x000001AF80DADE80>, sessionmaker(class_='Session', bind=Engine(sqlite+pysqlite:///%3Amemory%3A), autoflush=True, expire_on_commit=False))
+date_filter = 'date_from'
+
+    @pytest.mark.parametrize("date_filter", ["date_from", "date_to"])
+    def test_event_search_rejects_timezone_naive_date_filters(event_client, date_filter):
+        client, _ = event_client
+
+        response = client.get(
+            "/api/events/search",
+            params={date_filter: "2030-01-01T00:00:00"},
+        )
+
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_events.py:193: AssertionError
+_______ test_event_search_rejects_timezone_naive_date_filters[date_to] ________
+
+event_client = (<starlette.testclient.TestClient object at 0x000001AF80EA8190>, sessionmaker(class_='Session', bind=Engine(sqlite+pysqlite:///%3Amemory%3A), autoflush=True, expire_on_commit=False))
+date_filter = 'date_to'
+
+    @pytest.mark.parametrize("date_filter", ["date_from", "date_to"])
+    def test_event_search_rejects_timezone_naive_date_filters(event_client, date_filter):
+        client, _ = event_client
+
+        response = client.get(
+            "/api/events/search",
+            params={date_filter: "2030-01-01T00:00:00"},
+        )
+
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_events.py:193: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\sahil\OneDrive\Desktop\ticket_Event\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_events.py::test_event_search_rejects_timezone_naive_date_filters[date_from]
+FAILED tests/test_events.py::test_event_search_rejects_timezone_naive_date_filters[date_to]
+2 failed, 1 warning in 3.61s

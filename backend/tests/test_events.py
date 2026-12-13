@@ -181,6 +181,18 @@ def test_event_search_rejects_inverted_ranges(event_client, params):
     assert client.get("/api/events/search", params=params).status_code == 422
 
 
+@pytest.mark.parametrize("date_filter", ["date_from", "date_to"])
+def test_event_search_rejects_timezone_naive_date_filters(event_client, date_filter):
+    client, _ = event_client
+
+    response = client.get(
+        "/api/events/search",
+        params={date_filter: "2030-01-01T00:00:00"},
+    )
+
+    assert response.status_code == 422
+
+
 def test_event_create_requires_admin_and_returns_persisted_event(event_client):
     client, _ = event_client
 
