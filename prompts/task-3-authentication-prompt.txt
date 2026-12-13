@@ -1,0 +1,327 @@
+# TASK 3: Implement Secure Authentication and Authorization
+
+You are continuing development of my existing Incubyte Event Ticket Booking System.
+
+Project directory:
+`C:\Users\sahil\OneDrive\Desktop\ticket_Event`
+
+## Objective
+
+Implement a complete, secure authentication and authorization system using:
+
+- Python
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- Pydantic
+- JWT access tokens
+- Secure password hashing
+- Pytest
+
+Do not recreate the project. Extend the existing implementation.
+
+Follow strict Test-Driven Development (Red → Green → Refactor).
+
+## PHASE 1 — Inspect the existing project
+
+Before writing code:
+
+1. Inspect the complete backend folder structure.
+2. Read the existing User model.
+3. Inspect database configuration and session management.
+4. Inspect Alembic configuration and migration history.
+5. Review existing Pydantic schemas and API routes.
+6. Review all current backend tests.
+7. Identify which authentication-related fields already exist.
+8. Reuse existing code wherever possible.
+
+Do not duplicate models, database connections, or configuration.
+
+## PHASE 2 — Authentication architecture
+
+Implement these components using a clean, modular structure:
+
+- Password hashing and verification.
+- JWT token creation and verification.
+- User registration service.
+- User login service.
+- Current authenticated user dependency.
+- Admin authorization dependency.
+- Authentication request and response schemas.
+- Authentication API routes.
+
+Keep security-related logic separate from route handlers.
+
+## PHASE 3 — Password security
+
+Implement secure password handling.
+
+Requirements:
+
+1. Never store plaintext passwords.
+2. Use a secure password hashing algorithm such as Argon2.
+3. Verify passwords using the appropriate password verification function.
+4. Never return password hashes in API responses.
+5. Validate password length and input.
+6. Handle incorrect credentials safely.
+7. Never log passwords or tokens.
+
+Add the necessary dependencies to `requirements.txt`.
+
+## PHASE 4 — JWT authentication
+
+Implement JWT access-token authentication.
+
+Requirements:
+
+- Use a secure signing algorithm.
+- Read the JWT secret from environment variables.
+- Read token expiration settings from environment variables.
+- Include the authenticated user's ID in the token subject.
+- Include appropriate expiration information.
+- Validate token signature and expiration.
+- Reject malformed, expired, or invalid tokens.
+- Return HTTP 401 for invalid authentication.
+- Use the Authorization header with Bearer token authentication.
+
+Add the following configuration to `.env.example`:
+
+`JWT_SECRET_KEY=replace-with-a-secure-random-secret`
+
+`JWT_ALGORITHM=HS256`
+
+`ACCESS_TOKEN_EXPIRE_MINUTES=30`
+
+Do not put real secrets in source code or Git.
+
+## PHASE 5 — User registration
+
+Implement:
+
+`POST /api/auth/register`
+
+Request example:
+
+{
+  "name": "Sahil",
+  "email": "sahil@example.com",
+  "password": "StrongPassword123"
+}
+
+Requirements:
+
+1. Validate all input fields.
+2. Normalize email addresses consistently.
+3. Check whether the email already exists.
+4. Reject duplicate registrations with HTTP 409.
+5. Hash the password before saving.
+6. Assign the default role as `user`.
+7. Never allow users to register themselves as administrators.
+8. Persist the new user in PostgreSQL.
+9. Return a safe user response without password information.
+10. Return appropriate HTTP status codes.
+
+## PHASE 6 — User login
+
+Implement:
+
+`POST /api/auth/login`
+
+Requirements:
+
+1. Accept email and password.
+2. Find the user using the normalized email.
+3. Verify the submitted password.
+4. Reject invalid credentials with HTTP 401.
+5. Generate a JWT access token after successful authentication.
+6. Return the access token, token type, and safe user details.
+7. Do not reveal whether an email address exists during failed login attempts.
+
+Expected response structure:
+
+{
+  "access_token": "generated-jwt-token",
+  "token_type": "bearer",
+  "user": {
+    "id": 1,
+    "name": "Sahil",
+    "email": "sahil@example.com",
+    "role": "user"
+  }
+}
+
+Use the project's existing schema conventions where possible.
+
+## PHASE 7 — Authentication dependencies
+
+Create reusable dependencies:
+
+1. `get_current_user`
+   - Extract the Bearer token.
+   - Validate the JWT.
+   - Load the corresponding user from the database.
+   - Reject missing or invalid authentication.
+   - Reject tokens belonging to users who no longer exist.
+
+2. `require_admin`
+   - Verify that the current authenticated user has the admin role.
+   - Reject ordinary users with HTTP 403.
+   - Never trust a role supplied directly by the client.
+
+Make these dependencies reusable by future event and booking endpoints.
+
+## PHASE 8 — Authorization rules
+
+Support two roles:
+
+- `user`
+- `admin`
+
+Rules:
+
+- Newly registered users must receive the `user` role.
+- Only trusted administrative setup may create or promote an admin.
+- Users cannot change their own role through registration or login.
+- Admin-only operations must use the reusable admin dependency.
+- Authentication must be required for protected operations.
+
+Do not create a public admin-registration endpoint.
+
+## PHASE 9 — Database migrations
+
+Inspect the current User model and existing migrations.
+
+If any authentication-related fields or constraints are missing:
+
+1. Update the SQLAlchemy model.
+2. Create a new Alembic migration.
+3. Preserve existing data.
+4. Ensure the migration can be upgraded and downgraded safely.
+5. Do not edit an already-applied migration merely to change its historical contents.
+
+Do not create unnecessary migrations if the schema already supports authentication.
+
+## PHASE 10 — TDD test requirements
+
+Write tests before implementing the functionality.
+
+Test all of the following:
+
+**Registration**
+- Successful registration.
+- Duplicate email rejection.
+- Missing required fields.
+- Invalid email.
+- Password validation.
+- Password stored as a hash.
+- Password hash never returned.
+- Users cannot register as admins.
+
+**Login**
+- Successful login.
+- Incorrect password.
+- Unknown email.
+- Missing credentials.
+- Valid JWT generation.
+
+**JWT**
+- Valid token accepted.
+- Invalid token rejected.
+- Expired token rejected.
+- Malformed token rejected.
+- Missing token rejected.
+- Deleted user rejected.
+
+**Authorization**
+- Normal user is recognized.
+- Admin is recognized.
+- Normal user cannot access admin-only functionality.
+- User cannot modify their own role.
+
+**Regression**
+- All existing database tests pass.
+- All migration tests pass.
+- Existing health endpoint still works.
+
+Use isolated test databases and test users. Never use production credentials.
+
+Aim for meaningful test coverage, not just a high coverage percentage.
+
+## PHASE 11 — API documentation
+
+Ensure FastAPI Swagger documentation is available at:
+
+`/docs`
+
+Document:
+
+- Registration endpoint.
+- Login endpoint.
+- Required request fields.
+- Response structures.
+- HTTP status codes.
+- Bearer authentication.
+
+Ensure Swagger supports entering a JWT through the Authorize option.
+
+## PHASE 12 — README documentation
+
+Update README.md with:
+
+- Authentication architecture.
+- Password hashing approach.
+- JWT authentication flow.
+- User and admin roles.
+- Environment variables.
+- How to register.
+- How to log in.
+- How to authenticate protected requests.
+- How to run authentication tests.
+- How to configure the first admin securely.
+
+Never include actual secrets or passwords.
+
+## PHASE 13 — Final verification
+
+Run the complete backend test suite.
+
+Verify:
+- Registration works.
+- Login works.
+- JWT validation works.
+- Authorization works.
+- Passwords are hashed.
+- No secrets are committed.
+- Database migrations remain valid.
+- Health endpoint remains functional.
+
+Inspect the Git diff and ensure no unrelated files are modified.
+
+Fix all test failures before completing the task.
+
+## PHASE 14 — Git commit
+
+Stage only files related to authentication.
+
+Create this commit:
+
+`feat: implement JWT authentication and role-based access control`
+
+Do not stage `.env` or any secret files.
+
+## FINAL REPORT
+
+After implementation, report:
+
+1. Authentication features implemented.
+2. Files created and modified.
+3. API endpoints implemented.
+4. Security measures implemented.
+5. Tests passed and failed.
+6. Whether PostgreSQL was tested live.
+7. Migration status.
+8. Git commit hash.
+9. Any remaining manual setup.
+
+IMPORTANT:
+Do not begin event management or booking functionality in this task. Complete and verify authentication first.

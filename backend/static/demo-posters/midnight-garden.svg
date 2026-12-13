@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1400" role="img" aria-labelledby="title description">
+  <title id="title">Fictional Midnight at the Garden poster</title>
+  <desc id="description">Illustrative completed-event poster for a fictional theatre performance with The Lantern Players.</desc>
+  <defs>
+    <linearGradient id="garden" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111a18"/><stop offset=".55" stop-color="#1d3029"/><stop offset="1" stop-color="#15202b"/>
+    </linearGradient>
+    <radialGradient id="lantern"><stop stop-color="#fff0b7"/><stop offset=".18" stop-color="#f6d04d"/><stop offset="1" stop-color="#f6d04d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#edc768"/></linearGradient>
+  </defs>
+  <rect width="1000" height="1400" fill="url(#garden)"/>
+  <circle cx="500" cy="445" r="360" fill="url(#lantern)" opacity=".7"/>
+  <g fill="none" stroke="#edc768" opacity=".42">
+    <path d="M0 770c180-250 280-285 500-80 190 178 320 165 500-65" stroke-width="3"/>
+    <path d="M0 860c180-250 280-285 500-80 190 178 320 165 500-65" stroke-width="2"/>
+    <path d="M0 950c180-250 280-285 500-80 190 178 320 165 500-65" stroke-width="1"/>
+    <path d="M145 0c130 180 180 320 125 480M855 0c-130 180-180 320-125 480" stroke-width="2"/>
+  </g>
+  <g fill="#f6d04d" opacity=".72">
+    <circle cx="165" cy="260" r="4"/><circle cx="835" cy="230" r="3"/><circle cx="750" cy="660" r="4"/>
+    <circle cx="245" cy="610" r="3"/><circle cx="865" cy="860" r="3"/><circle cx="115" cy="520" r="3"/>
+  </g>
+  <path d="M500 198v214" stroke="#fff1c2" stroke-width="3"/>
+  <path d="M414 406h172l-22 122H436z" fill="#f6d04d" fill-opacity=".9" stroke="#fff1c2" stroke-width="3"/>
+  <path d="M444 410c0-36 112-36 112 0" fill="none" stroke="#fff1c2" stroke-width="7"/>
+  <path d="M470 528l30 92 30-92" fill="#f6d04d" opacity=".28"/>
+  <rect x="76" y="72" width="848" height="58" rx="29" fill="#f6d04d" fill-opacity=".13" stroke="#f6d04d" stroke-opacity=".55"/>
+  <text x="500" y="109" fill="#fff1c2" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="5">FICTIONAL SAMPLE · COMPLETED EVENT</text>
+  <text x="82" y="720" fill="#f6d04d" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="8">AN EVENING PERFORMANCE</text>
+  <text x="78" y="830" fill="url(#ivory)" font-family="Georgia,serif" font-size="94" font-weight="700" letter-spacing="-2">MIDNIGHT</text>
+  <text x="82" y="925" fill="#fffaf0" font-family="Georgia,serif" font-size="52" font-style="italic">at the</text>
+  <text x="78" y="1025" fill="url(#ivory)" font-family="Georgia,serif" font-size="91" font-weight="700" letter-spacing="1">GARDEN</text>
+  <path d="M82 1080h280" stroke="#d4a017" stroke-width="3"/>
+  <text x="82" y="1140" fill="#fff1c2" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="1">THE LANTERN PLAYERS</text>
+  <text x="82" y="1190" fill="#e1e7df" font-family="Arial,sans-serif" font-size="22" letter-spacing="1">Lantern Garden Theatre · Pune</text>
+  <text x="82" y="1240" fill="#e1e7df" font-family="Arial,sans-serif" font-size="22" letter-spacing="1">4 October 2025 · 6:30 pm</text>
+  <text x="82" y="1320" fill="#f6d04d" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5">DEMO POSTER · NOT A REAL EVENT</text>
+</svg>

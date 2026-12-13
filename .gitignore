@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+
+# Uploaded event media (keep the empty local storage folder only)
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+backend/.dev-jwt-secret
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Codex workspace scratch previews are linked into this checkout locally.
+/work/

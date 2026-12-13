@@ -1,0 +1,54 @@
+Event Ticket Booking System — Test Results
+Audit date: 2026-12-13 (Asia/Calcutta)
+Project: existing local Windows checkout
+
+Summary
+----------------
+Backend (PostgreSQL integration enabled): 104 passed, 0 failed, 0 skipped.
+Backend default-mode comparison from the previous audit: 92 passed, 0 failed, 12 skipped; this comparison run was not repeated in this latest execution.
+Frontend Vitest: 21 passed, 0 failed.
+Frontend production build: passed.
+Combined primary test run (PostgreSQL-enabled backend + frontend): 125 passed, 0 failed, 0 skipped. The build is a separate verification step and is not counted as a test.
+
+Commands executed
+----------------
+Backend with PostgreSQL integration tests (from backend/):
+  $env:DATABASE_URL=''; $env:POSTGRES_TEST_DB_NAME='ticket_booking_test'; .\.venv\Scripts\python.exe -m pytest -q
+  Result: 104 passed, 1 warning, 22.33 seconds (latest run).
+  The 12 PostgreSQL integration tests ran against the dedicated local ticket_booking_test database. Tests create a uniquely named temporary schema and remove that schema during teardown. They cover PostgreSQL constraints, relationships, rollback, cancellation, and concurrent booking/cancellation. Two PostgreSQL concurrency tests were included and ran.
+
+Frontend tests (from frontend/):
+  npm test
+  Result: 1 test file passed; 21 tests passed, 19.03 seconds (latest run).
+
+Frontend production build (from frontend/):
+  npm run build
+  Result: Vite 6.4.6 build succeeded; 58 modules transformed, 9.19 seconds (latest run).
+
+Alembic migration check (from backend/; environment set to DATABASE_URL='' and DB_NAME='ticket_booking_test' after a code guard verified loopback host and the *_test database name):
+  .\.venv\Scripts\python.exe -m alembic upgrade head
+  .\.venv\Scripts\python.exe -m alembic current
+  Result: upgrade completed successfully; the database was already at revision 6a74d923e1f0 (head), so no migration was pending. Alembic history lists the complete five-revision chain.
+
+Test scope and configuration
+----------------
+Pytest uses its default test discovery; there is no repository pytest.ini, tox.ini, or pyproject.toml configuration. The PostgreSQL integration tests in backend/tests/test_postgres_foundation.py are guarded by POSTGRES_TEST_DB_NAME. When unset, those 12 tests skip with the message that a dedicated *_test database must be configured. When set, the fixture requires a database name ending in _test, verifies the configured target, and uses an isolated temporary schema.
+
+The tests cover authentication and JWT authorization, event listing/search/admin management and validation, booking and cancellation, seat availability, database configuration and models, migrations, health checks, demo seeding, and PostgreSQL constraints and concurrency. Google sign-in code is present, but there are no dedicated Google credential verification/account-linking integration tests; no real Google account was used.
+
+Read-only database verification (from backend/, after forcing DATABASE_URL empty and confirming the resolved target was loopback `ticket_booking`): PostgreSQL 19.0 responded; public tables were `alembic_version`, `bookings`, `events`, and `users`; `alembic current` reported `6a74d923e1f0 (head)`. On the dedicated `ticket_booking_test` database, `alembic upgrade head` succeeded and `alembic current` reported `6a74d923e1f0 (head)`; no revision was pending. The test database was already at head, so the command made no schema migration. `alembic history --verbose` lists five migration revisions. No upgrade/downgrade cycle was run during this audit.
+
+Database and safety notes
+----------------
+For these runs, DATABASE_URL was deliberately set to an empty value so configuration fell back to local DB_* settings instead of any cloud URL in the ignored local environment file. The PostgreSQL integration suite and guarded Alembic check used the local PostgreSQL server's dedicated ticket_booking_test database, not the development database and not Neon/Render. The separate read-only connectivity check used local ticket_booking. The development database was not modified. A prior recorded setup verified a migration upgrade/downgrade/re-upgrade cycle against the isolated test database; during this audit only `alembic upgrade head` was run, with no pending revision. No production database was verified.
+
+Failures and warnings
+----------------
+Failures: none in the latest executed suites.
+Skipped tests: zero in the latest executed backend and frontend suites. The default-mode comparison was not repeated in this execution; the previous audit recorded 12 skips because POSTGRES_TEST_DB_NAME was unset.
+Warning: one StarletteDeprecationWarning notes that the current Starlette TestClient integration with httpx is deprecated and suggests httpx2. It did not fail tests. Dependency migration should be reviewed separately before changing packages.
+Tests not executed in this run: default-mode backend suite (the PostgreSQL-enabled full suite was used so all 104 tests ran), hosted production database connectivity, and live Google OAuth sign-in. The latter two require production credentials/services and are outside local verification.
+
+Historical result reconciliation
+----------------
+The older docs/test-report.md records 96 passed with POSTGRES_TEST_DB_NAME=ticket_booking_test. That dated report describes an earlier test-suite snapshot and is not the current result. In the current suite, 104 tests are collected: the default run executes 92 and skips 12 PostgreSQL tests; setting POSTGRES_TEST_DB_NAME runs all 104 and they pass. The count difference is therefore both the integration-test opt-in and the fact that the older report predates the current 104-test suite. The current results above supersede the old count.

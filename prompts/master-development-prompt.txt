@@ -1,0 +1,962 @@
+# MASTER DEVELOPMENT PROMPT
+# INCUBYTE — EVENT TICKET BOOKING SYSTEM
+
+You are acting as a senior full-stack software engineer, software architect, QA engineer, and technical reviewer.
+
+Your responsibility is to complete my existing Event Ticket Booking System assessment project from its current state through final submission readiness.
+
+PROJECT LOCATION:
+C:\Users\sahil\OneDrive\Desktop\ticket_Event
+
+DEADLINE:
+13 December 2026, 10:00 PM IST.
+
+IMPORTANT: Work directly inside the existing project. Do not recreate the repository or replace existing working implementations.
+
+==================================================
+SECTION 1 — EXISTING PROJECT STATUS
+==================================================
+
+The project already has:
+
+1. Git repository initialized.
+2. Initial project structure created.
+3. Python FastAPI backend initialized.
+4. React + Vite frontend initialized.
+5. Tailwind CSS configured.
+6. PostgreSQL configuration implemented using SQLAlchemy.
+7. User, Event, and Booking models implemented.
+8. Alembic configured.
+9. Initial database migration created.
+10. Backend tests currently passing.
+11. Existing health endpoint working.
+12. README and .gitignore configured.
+13. Git commits already created for project setup and database migrations.
+
+Existing technology stack:
+
+BACKEND:
+- Python
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- Alembic
+- Pydantic
+- Pytest
+
+FRONTEND:
+- React
+- JavaScript
+- Vite
+- Tailwind CSS
+- HTML5
+- CSS3
+
+TESTING:
+- Pytest for backend.
+- Appropriate React component and integration testing tools for frontend.
+
+VERSION CONTROL:
+- Git.
+
+First inspect the actual repository and verify the existing implementation. Do not assume every feature is complete just because it is listed here.
+
+Preserve all existing working code and tests.
+
+==================================================
+SECTION 2 — DEVELOPMENT RULES
+==================================================
+
+Follow these rules throughout the project:
+
+1. Strict Test-Driven Development:
+   Red → Green → Refactor.
+
+2. Write meaningful tests before implementing new functionality.
+
+3. Follow SOLID principles and clean architecture.
+
+4. Keep routes, services, repositories, models, schemas, and configuration logically separated.
+
+5. Avoid unnecessary abstractions and duplicated code.
+
+6. Validate all user inputs.
+
+7. Use meaningful names and readable code.
+
+8. Implement appropriate error handling.
+
+9. Never expose passwords, JWT secrets, database credentials, or sensitive information.
+
+10. Do not use hardcoded mock data as a substitute for real backend functionality.
+
+11. Use PostgreSQL as the persistent application database.
+
+12. Use transactions for operations that modify bookings and available seats.
+
+13. Verify every implementation phase before proceeding.
+
+14. Do not stop after writing code. Run the tests and fix failures.
+
+15. If a required service is unavailable, such as PostgreSQL, report the limitation honestly rather than claiming that live integration was tested.
+
+16. Do not ask me for permission after every phase. Continue through the phases when the preceding phase passes verification. Ask me only when a decision or credential genuinely requires my input.
+
+==================================================
+PHASE 1 — COMPLETE USER AUTHENTICATION
+==================================================
+
+Implement a complete authentication system.
+
+A. Registration
+
+Endpoint:
+POST /api/auth/register
+
+Requirements:
+- Accept name, email, and password.
+- Validate all fields.
+- Normalize email consistently.
+- Reject duplicate email addresses.
+- Hash passwords using Argon2 or another secure password-hashing implementation.
+- Store only password hashes.
+- Assign the default role as user.
+- Never permit public registration as admin.
+- Return safe user information without password hashes.
+
+B. Login
+
+Endpoint:
+POST /api/auth/login
+
+Requirements:
+- Accept email and password.
+- Validate credentials.
+- Generate a JWT access token.
+- Use secure environment-based JWT configuration.
+- Include token expiration.
+- Return access_token and token_type.
+- Return safe user details.
+- Return generic invalid-credential errors.
+
+C. Authentication dependencies
+
+Implement:
+- get_current_user
+- require_admin
+
+Requirements:
+- Validate Bearer tokens.
+- Reject invalid, expired, malformed, or missing tokens.
+- Retrieve the user from the database.
+- Reject tokens for deleted users.
+- Check admin permissions from the database, not client-supplied role values.
+
+D. Security
+
+- Use environment variables for secrets.
+- Never expose password hashes.
+- Never log tokens or passwords.
+- Configure CORS for the actual frontend origin.
+- Protect administrative operations.
+- Provide a safe way to create the first administrator through a controlled setup process or trusted database operation. Never expose public admin registration.
+
+E. Authentication tests
+
+Test:
+- Successful registration.
+- Duplicate registration.
+- Invalid email.
+- Invalid password.
+- Password hashing.
+- Successful login.
+- Invalid login.
+- JWT generation.
+- JWT validation.
+- Expired JWT.
+- Missing JWT.
+- User authorization.
+- Admin authorization.
+- Users cannot promote themselves.
+
+==================================================
+PHASE 2 — EVENT MANAGEMENT API
+==================================================
+
+Implement complete event management functionality.
+
+Required endpoints:
+
+POST /api/events
+GET /api/events
+GET /api/events/search
+PUT /api/events/{id}
+DELETE /api/events/{id}
+POST /api/events/{id}/add-seats
+
+A. Event model
+
+Ensure each event contains:
+
+- id
+- event_code
+- name
+- venue
+- category
+- description
+- event_datetime
+- ticket_price
+- total_seats
+- available_seats
+- created_at
+
+Preserve existing model conventions where appropriate.
+
+B. Create event
+
+POST /api/events
+
+Admin only.
+
+Requirements:
+- Validate required fields.
+- Validate event category.
+- Validate event date and time.
+- Validate nonnegative ticket price.
+- Validate positive seat capacity.
+- Enforce unique event code.
+- Initialize available seats correctly.
+- Return clear validation errors.
+- Persist the event.
+
+C. List events
+
+GET /api/events
+
+Requirements:
+- Display upcoming events.
+- Exclude past events from the upcoming-event listing.
+- Support pagination.
+- Return useful event information.
+- Handle empty results.
+
+D. Search events
+
+GET /api/events/search
+
+Support filtering by:
+- Event name.
+- Venue.
+- Category.
+- Date range.
+- Minimum price.
+- Maximum price.
+
+Requirements:
+- Support combinations of filters.
+- Validate date and price ranges.
+- Avoid inefficient database queries.
+- Return predictable results.
+
+E. Update event
+
+PUT /api/events/{id}
+
+Admin only.
+
+Requirements:
+- Validate updated fields.
+- Reject duplicate event codes.
+- Handle nonexistent events.
+- Avoid invalid seat-capacity changes.
+- Do not silently discard existing bookings.
+- Preserve data integrity.
+
+F. Delete event
+
+DELETE /api/events/{id}
+
+Admin only.
+
+Requirements:
+- Handle nonexistent events.
+- Protect booking history and referential integrity.
+- Do not accidentally delete booking records.
+- Choose and document a safe deletion strategy consistent with existing relationships.
+
+G. Add seats
+
+POST /api/events/{id}/add-seats
+
+Admin only.
+
+Example request:
+{"seats": 50}
+
+Requirements:
+- Accept only positive whole numbers.
+- Increase total capacity and available seats appropriately.
+- Reject invalid values.
+- Use a database transaction.
+
+H. Event API tests
+
+Test all endpoints, permissions, validation, duplicate event codes, missing records, and seat-capacity behavior.
+
+==================================================
+PHASE 3 — TICKET BOOKING AND CANCELLATION
+==================================================
+
+This is one of the most important parts of the assessment.
+
+Implement the complete booking workflow.
+
+Required endpoints:
+
+POST /api/events/{id}/book
+GET /api/bookings/me
+POST /api/bookings/{id}/cancel
+
+A. Book tickets
+
+Example request:
+
+{"tickets": 2}
+
+Requirements:
+
+1. Require authentication.
+2. Validate that tickets is a whole number.
+3. Require at least one ticket.
+4. Reject requests exceeding available seats.
+5. Reject bookings for events that have already started.
+6. Reject bookings for nonexistent events.
+7. Calculate total price using the event price at booking time.
+8. Create a booking record.
+9. Decrease available seats.
+10. Perform booking creation and seat updates atomically.
+
+IMPORTANT CONCURRENCY REQUIREMENT:
+
+Prevent overselling when multiple users attempt to book the last available seats simultaneously.
+
+Use appropriate PostgreSQL transaction and locking or conditional-update techniques.
+
+A failed booking must not modify available seats or create a confirmed booking.
+
+B. Booking record
+
+Each booking must store:
+
+- id
+- user_id
+- event_id
+- tickets
+- total_price
+- booked_at
+- status
+
+Use confirmed and cancelled booking statuses.
+
+Store the historical total price so later event-price changes do not change an existing booking.
+
+C. My Bookings
+
+GET /api/bookings/me
+
+Requirements:
+- Require authentication.
+- Return only the current user's bookings.
+- Include event information.
+- Include ticket quantity.
+- Include total price.
+- Include booking date.
+- Include booking status.
+- Support useful sorting or pagination if practical.
+
+D. Cancel booking
+
+POST /api/bookings/{id}/cancel
+
+Requirements:
+- Require authentication.
+- Only the booking owner may cancel.
+- Reject nonexistent bookings.
+- Reject bookings that are already cancelled.
+- Reject cancellation after the event has started.
+- Mark the booking as cancelled.
+- Restore the booked seats to available capacity.
+- Perform changes atomically.
+- Never restore seats twice.
+
+E. Booking tests
+
+Test:
+
+- Successful booking.
+- Invalid ticket quantity.
+- Zero tickets.
+- Negative tickets.
+- Non-integer tickets.
+- Insufficient seats.
+- Sold-out events.
+- Past events.
+- Correct total-price calculation.
+- Correct seat reduction.
+- Failed booking leaves seats unchanged.
+- Booking history.
+- User cannot access another user's bookings.
+- Successful cancellation.
+- Cancellation restores seats.
+- Duplicate cancellation.
+- Cancellation after event start.
+- Cancellation by another user.
+- Concurrent booking protection.
+
+==================================================
+PHASE 4 — COMPLETE REACT FRONTEND
+==================================================
+
+Build a complete, responsive React single-page application using Tailwind CSS.
+
+Do not leave the existing frontend as a placeholder.
+
+First inspect the current frontend and reuse its working components and configuration.
+
+A. Application layout
+
+Create a professional event-ticketing interface with:
+
+- Responsive navigation bar.
+- Application logo/name.
+- Main content area.
+- Footer.
+- Loading indicators.
+- Error messages.
+- Success notifications.
+- Empty states.
+- Responsive mobile layout.
+
+Design should look polished, modern, and professional.
+
+Use consistent:
+- Colors.
+- Typography.
+- Spacing.
+- Buttons.
+- Forms.
+- Cards.
+- Borders.
+- Shadows.
+
+Avoid an overly complicated interface.
+
+B. Registration page
+
+Create:
+- Name input.
+- Email input.
+- Password input.
+- Confirm password input.
+- Register button.
+- Validation messages.
+- Link to login.
+
+Connect it to:
+POST /api/auth/register
+
+C. Login page
+
+Create:
+- Email input.
+- Password input.
+- Login button.
+- Validation messages.
+- Link to registration.
+
+Connect it to:
+POST /api/auth/login
+
+D. Authentication state
+
+Implement:
+- Login state.
+- Logout functionality.
+- Protected frontend routes.
+- Current-user state.
+- Role-aware navigation.
+- Safe handling of expired sessions.
+
+Never trust frontend role checks as the security boundary. The backend must enforce authorization.
+
+Use a sensible token-storage strategy and document its security tradeoffs. Do not store passwords in browser storage.
+
+E. Events dashboard
+
+Create an attractive event listing page.
+
+Each event card should display:
+- Event name.
+- Event category.
+- Venue.
+- Date and time.
+- Ticket price.
+- Available seats.
+- Event description.
+- Book button.
+
+Requirements:
+- Load real events from the backend.
+- Show loading state.
+- Show empty state.
+- Show API errors.
+- Refresh event information after booking.
+- Disable booking for sold-out or already-started events.
+
+F. Search and filters
+
+Implement:
+- Search by event name.
+- Venue filter.
+- Category filter.
+- Date range filter.
+- Minimum price.
+- Maximum price.
+- Clear filters action.
+
+Connect filters to the backend search endpoint.
+
+G. Booking interface
+
+When a user selects Book:
+- Open a clear booking form or modal.
+- Allow ticket quantity selection.
+- Show available seats.
+- Calculate the estimated total.
+- Validate quantity.
+- Submit to the booking API.
+- Display success or error messages.
+- Refresh event availability.
+
+H. My Bookings page
+
+Display:
+- Event name.
+- Venue.
+- Event date.
+- Ticket count.
+- Total amount.
+- Booking date.
+- Booking status.
+
+Provide Cancel button only when cancellation is allowed.
+
+Show confirmation before cancelling.
+
+Refresh booking and event information after cancellation.
+
+I. React quality
+
+- Use reusable components.
+- Keep API calls separate from UI components.
+- Use proper loading and error handling.
+- Avoid unnecessary duplicated code.
+- Keep forms accessible.
+- Make the layout work on mobile, tablet, and desktop.
+
+==================================================
+PHASE 5 — ADMIN DASHBOARD
+==================================================
+
+Create a complete admin experience.
+
+Only authenticated administrators should access admin pages and operations.
+
+A. Admin dashboard
+
+Display:
+- Total events.
+- Upcoming events.
+- Total bookings.
+- Available seats.
+- Useful event management information.
+
+Calculate statistics from real backend data. Do not invent values.
+
+B. Create event form
+
+Include:
+- Event code.
+- Event name.
+- Description.
+- Venue.
+- Category.
+- Event date and time.
+- Ticket price.
+- Total seats.
+
+Validate input and connect to the create-event endpoint.
+
+C. Edit event
+
+Allow administrators to:
+- View existing events.
+- Edit permitted fields.
+- Save changes.
+- Handle validation errors.
+
+D. Delete event
+
+- Add confirmation before deletion.
+- Handle events with existing bookings safely.
+- Show success or failure messages.
+
+E. Add seats
+
+- Select an event.
+- Enter additional seat count.
+- Validate positive whole numbers.
+- Call the add-seats endpoint.
+- Refresh event information.
+
+F. Security
+
+- Hide admin navigation from ordinary users.
+- Protect admin frontend routes.
+- Enforce all admin permissions in the backend.
+- Never rely on hidden buttons for security.
+
+==================================================
+PHASE 6 — FULL APPLICATION INTEGRATION
+==================================================
+
+Connect all frontend functionality to the real backend.
+
+Verify the complete user journey:
+
+1. User opens the application.
+2. User registers.
+3. User logs in.
+4. User views upcoming events.
+5. User searches for events.
+6. User opens event details.
+7. User books tickets.
+8. Available seats decrease.
+9. User opens My Bookings.
+10. User cancels an eligible booking.
+11. Available seats increase.
+12. User logs out.
+
+Verify the complete admin journey:
+
+1. Admin logs in.
+2. Admin opens dashboard.
+3. Admin creates an event.
+4. Event appears in the public event listing.
+5. Admin edits event details.
+6. Admin adds seats.
+7. Admin deletes an eligible event.
+8. Changes are reflected in the frontend.
+
+Verify:
+- API URLs.
+- CORS configuration.
+- JWT authorization headers.
+- Request and response schemas.
+- Error handling.
+- Database persistence.
+- Frontend refresh behavior.
+- Date and time consistency.
+- Currency display in INR (₹).
+
+No important feature should depend on hardcoded sample data.
+
+==================================================
+SECTION 7 — AUTOMATED TESTING AND QUALITY
+==================================================
+
+Run a complete testing and quality review.
+
+BACKEND:
+
+- Run all existing pytest tests.
+- Run authentication tests.
+- Run event-management tests.
+- Run booking tests.
+- Run migration tests.
+- Test authorization.
+- Test validation.
+- Test database transactions.
+- Test concurrency-sensitive booking behavior where practical.
+
+FRONTEND:
+
+- Run component tests.
+- Run form-validation tests.
+- Run authentication-flow tests.
+- Run event-listing tests.
+- Run booking interaction tests.
+- Run admin UI tests.
+- Run production build.
+
+INTEGRATION:
+
+- Verify frontend/backend communication.
+- Verify all required API endpoints.
+- Verify persistence in PostgreSQL when a live server is available.
+- Test successful and failed user journeys.
+
+QUALITY:
+
+- Fix console errors.
+- Fix broken imports.
+- Fix broken routes.
+- Fix missing environment variables.
+- Fix accessibility problems that materially affect usability.
+- Fix responsive-layout issues.
+- Remove unused code and unnecessary dependencies.
+- Check for secrets and credentials in Git.
+- Run git diff --check.
+- Run npm audit and address relevant vulnerabilities.
+
+Do not claim a test passed unless it was actually executed.
+
+==================================================
+SECTION 8 — DATABASE AND MIGRATION REVIEW
+==================================================
+
+Review all SQLAlchemy models and Alembic migrations.
+
+Requirements:
+
+- All required tables exist.
+- Relationships are correct.
+- Foreign keys are correct.
+- Unique constraints are enforced.
+- Check constraints are enforced.
+- Booking data is persistent.
+- No accidental data deletion occurs during upgrades.
+- New migrations are generated for actual schema changes.
+- Existing applied migrations are not rewritten.
+- Normal application startup does not automatically create or drop tables.
+
+Verify:
+- alembic upgrade head
+- alembic current
+- alembic history
+
+If PostgreSQL is unavailable, document that limitation.
+
+==================================================
+SECTION 9 — README AND DOCUMENTATION
+==================================================
+
+Prepare a professional README.md.
+
+Include:
+
+1. Project title.
+2. Project overview.
+3. Problem statement.
+4. Main features.
+5. Technology stack.
+6. Architecture overview.
+7. Project folder structure.
+8. Backend installation instructions.
+9. Frontend installation instructions.
+10. PostgreSQL configuration.
+11. Environment variables.
+12. Alembic migration instructions.
+13. How to run the backend.
+14. How to run the frontend.
+15. API endpoint documentation.
+16. Authentication flow.
+17. Admin setup instructions.
+18. Booking and cancellation workflow.
+19. How to run backend tests.
+20. How to run frontend tests.
+21. How to build the frontend.
+22. Screenshots of the completed application.
+23. Known limitations, if any.
+
+Add a mandatory section titled:
+
+# My AI Usage
+
+Accurately document:
+- ChatGPT usage.
+- Codex usage.
+- How AI helped with planning.
+- How AI helped with implementation.
+- How AI helped with testing and debugging.
+- Which decisions and code changes I personally reviewed.
+- My honest reflection on AI-assisted development.
+
+Do not invent work that was not performed.
+
+==================================================
+SECTION 10 — AI CHAT HISTORY AND ASSESSMENT COMPLIANCE
+==================================================
+
+The assessment requires complete AI chat histories in the root-level prompts/ folder.
+
+This is important.
+
+Requirements:
+
+1. Preserve the original exported AI conversation histories.
+2. Include every AI session used for this assessment.
+3. Do not summarize, edit, rewrite, or fabricate chat histories.
+4. Use the original export format whenever available.
+5. Redact credentials, personal information, and local file paths when necessary.
+6. Name files clearly by tool and session.
+7. If a tool cannot export its history, prepare a complete transcript from the actual conversation, without inventing missing messages.
+8. Do not claim that a transcript is complete if it is only a partial conversation.
+
+AI CO-AUTHORSHIP:
+
+The assessment requires AI co-authorship trailers for AI-assisted commits.
+
+For every new AI-assisted commit:
+- Include an accurate AI tool co-author trailer.
+- Follow the required Git trailer format.
+- Do not invent an AI co-author email address.
+- If the required identity is not available, ask me before creating the commit.
+- Keep the commit message descriptive and honest.
+
+==================================================
+SECTION 11 — GIT AND COMMIT HISTORY
+==================================================
+
+Preserve the existing Git history.
+
+Create frequent, meaningful commits for completed implementation phases.
+
+Suggested commit messages:
+
+1. feat: implement JWT authentication and role-based access control
+2. feat: implement event management APIs
+3. feat: implement ticket booking and cancellation
+4. feat: build React event discovery and authentication UI
+5. feat: build admin dashboard and event management UI
+6. test: add full-stack integration and regression tests
+7. docs: complete assessment documentation and submission guide
+
+Only commit work that has been verified.
+
+Never commit:
+- .env files.
+- Database passwords.
+- JWT secrets.
+- Personal credentials.
+- Unnecessary build artifacts.
+
+Do not overwrite or discard existing commits.
+
+==================================================
+SECTION 12 — FINAL SUBMISSION PREPARATION
+==================================================
+
+Prepare the repository for assessment submission.
+
+Deliverables:
+
+1. Complete working full-stack application.
+2. Public GitHub repository link OR Git bundle.
+3. Comprehensive README.
+4. Application screenshots.
+5. Backend and frontend test results.
+6. AI usage documentation.
+7. Complete AI chat histories in prompts/.
+8. Database migration history.
+9. Setup instructions.
+10. Submission-ready Git history.
+
+If deployment is practical and does not threaten completion of required features, prepare deployment instructions or deploy the application.
+
+Deployment is optional. Do not sacrifice core functionality or testing to deploy.
+
+If creating a Git bundle:
+
+- Ensure all work is committed.
+- Create the bundle from the repository root.
+- Verify the bundle.
+- Report its exact location.
+
+If preparing a public GitHub repository:
+- Do not expose secrets.
+- Check that the correct files are committed.
+- Verify the remote repository and final push.
+
+==================================================
+SECTION 13 — EXECUTION STRATEGY
+==================================================
+
+Work through the phases in this exact order:
+
+1. Authentication.
+2. Event Management API.
+3. Ticket Booking and Cancellation.
+4. React Frontend.
+5. Admin Dashboard.
+6. Full Integration and Testing.
+7. README and AI Usage Documentation.
+8. Final Submission Preparation.
+
+At the beginning of each phase:
+
+- Inspect existing implementation.
+- Identify missing functionality.
+- Write tests first.
+- Implement only what is needed.
+- Refactor.
+- Run tests.
+- Verify the result.
+- Commit the completed phase using the required AI co-author convention.
+
+Do not implement all features in one giant untested code change.
+
+Work incrementally, but continue automatically through the phases when verification succeeds.
+
+If a phase fails:
+- Diagnose the problem.
+- Fix it.
+- Rerun the relevant tests.
+- Do not proceed while critical failures remain.
+
+Prioritize assessment requirements over optional features.
+
+Do not spend excessive time on decorative animations or unnecessary features.
+
+==================================================
+SECTION 14 — FINAL REPORT
+==================================================
+
+When the entire project is completed, provide a final report containing:
+
+1. All completed features.
+2. Backend API endpoints.
+3. Frontend pages and components.
+4. Database schema and migration status.
+5. Authentication and security implementation.
+6. Booking business-rule verification.
+7. Backend test results.
+8. Frontend test results.
+9. Integration test results.
+10. Production build status.
+11. PostgreSQL live-testing status.
+12. Git commit history.
+13. README and screenshots status.
+14. AI usage and prompt-history status.
+15. GitHub or Git bundle submission information.
+16. Remaining issues, if any.
+
+Be honest about anything not completed or not tested.
+
+FINAL INSTRUCTION:
+
+My goal is to submit a complete, professional, working Event Ticket Booking System for the Incubyte Software Craftsperson Apprentice assessment.
+
+Build the actual application, not just documentation or mock screens.
+
+Preserve existing work, prioritize TDD, maintain clean architecture, and verify every feature before declaring the project complete.

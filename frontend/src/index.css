@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body { @apply bg-white font-body text-stone-600 antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-stone-900; }
+  :focus-visible { @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-white; }
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-image:
+    radial-gradient(900px 520px at 6% -6%, rgba(246, 208, 77, 0.36), transparent 62%),
+    radial-gradient(760px 480px at 100% 22%, rgba(253, 213, 82, 0.30), transparent 62%),
+    radial-gradient(800px 520px at 0% 85%, rgba(253, 213, 82, 0.26), transparent 62%),
+    linear-gradient(180deg, #fff8df 0%, #fffaf0 55%, #fff5d2 100%);
+  background-attachment: fixed;
+}
+
+#root { position: relative; z-index: 1; min-height: 100vh; }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.82) 47%, rgba(255,220,112,.42) 53%, transparent 68%);
+  background-size: 260% 100%;
+  animation: sweep 18s ease-in-out infinite;
+}
+
+button, a, input { -webkit-tap-highlight-color: transparent; }
+button, a { transition-duration: 160ms; }
+::selection { background: rgba(212, 160, 23, 0.3); }
+
+@layer components {
+  .form-label { @apply block text-sm font-semibold text-stone-700; }
+  .form-input {
+    @apply mt-2 block w-full rounded-xl border border-stone-300 bg-white px-4 py-3 font-normal text-stone-900 shadow-sm placeholder:text-stone-400;
+  }
+}
+
+.form-input:focus {
+  border-color: #b8860b;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 241, 194, .95);
+}
+
+.site-decor { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(184, 134, 11, .32) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 0%, transparent 78%);
+}
+.bg-beams {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(224, 174, 25, .13) 0 2px, transparent 2px 96px);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+}
+.site-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  animation: floaty 17s ease-in-out infinite;
+}
+.site-orb-left { left: -11rem; top: 24%; width: 26rem; height: 26rem; background: rgba(246, 208, 77, .31); }
+.site-orb-right { right: -13rem; top: 48%; width: 34rem; height: 34rem; background: rgba(253, 213, 82, .36); animation-delay: -6s; }
+.site-orb-bottom { left: 36%; bottom: -13rem; width: 26rem; height: 26rem; background: rgba(253, 213, 82, .3); animation-delay: -11s; }
+.twinkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8b923;
+  box-shadow: 0 0 12px 3px rgba(232, 185, 35, .45);
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.rise { animation: rise-in .75s cubic-bezier(.2,.75,.25,1) both; }
+.rise-d1 { animation-delay: .12s; }
+.rise-d2 { animation-delay: .24s; }
+.rise-d3 { animation-delay: .36s; }
+.reveal { opacity: 0; transform: translateY(1.25rem); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.gold-shine { position: relative; isolation: isolate; overflow: hidden; }
+.gold-shine::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -60%;
+  left: -120%;
+  width: 55%;
+  height: 220%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.52), transparent);
+  transition: left .65s ease;
+}
+.gold-shine:hover::after { left: 150%; }
+
+@keyframes sweep { 0% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes twinkle { 0%, 100% { opacity: .1; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  body::before, .site-orb, .twinkle { animation: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .twinkle { opacity: .45; }
+}

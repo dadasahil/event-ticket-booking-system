@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1400" fill="none">
+  <defs>
+    <linearGradient id="stage" x1="78" y1="0" x2="805" y2="1392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#302416"/>
+      <stop offset=".52" stop-color="#241b12"/>
+      <stop offset="1" stop-color="#120f0c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 694 -482 0 453 104)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8B923" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#E8B923" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="443" y1="90" x2="440" y2="1005" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5D577" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#F5D577" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="crowd" x1="450" y1="973" x2="450" y2="1400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17120D"/>
+      <stop offset="1" stop-color="#0D0B09"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#stage)" d="M0 0h900v1400H0z"/>
+  <path fill="url(#glow)" d="M0 0h900v1100H0z"/>
+  <path fill="url(#beam)" fill-opacity=".22" d="M174 107h54l243 816H0l174-816Z"/>
+  <path fill="url(#beam)" fill-opacity=".2" d="M690 86h42l168 837H394L690 86Z"/>
+  <circle cx="202" cy="98" r="25" fill="#F6D77C" fill-opacity=".84"/>
+  <circle cx="710" cy="78" r="21" fill="#F6D77C" fill-opacity=".78"/>
+  <circle cx="455" cy="148" r="31" fill="#FFF0B5" fill-opacity=".9"/>
+  <circle cx="455" cy="148" r="82" stroke="#F8DEA0" stroke-opacity=".19" stroke-width="2"/>
+  <circle cx="455" cy="148" r="132" stroke="#F8DEA0" stroke-opacity=".1" stroke-width="2"/>
+  <g fill="#E7BD57" fill-opacity=".55">
+    <circle cx="92" cy="392" r="5"/><circle cx="767" cy="348" r="4"/><circle cx="617" cy="527" r="5"/>
+    <circle cx="292" cy="613" r="4"/><circle cx="822" cy="680" r="6"/><circle cx="128" cy="752" r="4"/>
+    <circle cx="503" cy="770" r="3"/><circle cx="358" cy="447" r="3"/><circle cx="682" cy="882" r="4"/>
+  </g>
+  <path fill="url(#crowd)" d="M0 1054c46-31 81-47 126-43 57 5 70 55 110 51 40-3 50-68 100-76 43-7 75 43 115 42 42-1 49-57 98-70 57-14 91 48 137 47 42-1 64-54 117-50 36 3 66 24 97 53v392H0v-346Z"/>
+  <g fill="#0A0908">
+    <circle cx="111" cy="1011" r="40"/><circle cx="205" cy="1088" r="34"/><circle cx="340" cy="1009" r="48"/>
+    <circle cx="489" cy="1037" r="39"/><circle cx="626" cy="1008" r="51"/><circle cx="779" cy="1030" r="43"/>
+    <path d="M53 1093h121l59 307H0l53-307Zm103 55h101l55 252H106l50-252Zm133-120h106l84 372H235l54-372Zm152 61h101l72 311H465l-24-311Zm145-55h118l76 366H623l-37-366Zm157 35h91l66 331H727l16-331Z"/>
+  </g>
+  <path fill="#F4D16E" fill-opacity=".38" d="M430 947h40v149h-40z"/>
+</svg>
