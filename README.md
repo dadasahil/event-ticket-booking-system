@@ -29,7 +29,7 @@ Event attendees need one place to find upcoming events, compare ticket availabil
 | Tests | Pytest, Vitest, React Testing Library |
 | Version control | Git |
 
-This checkout has no GitHub remote and currently has no commits; it is not yet ready for a GitHub publication or a verified Git bundle. Deployment is outside this local assessment verification.
+This checkout now has a local initial commit but no configured GitHub remote. It is not yet published or ready for a verified Git bundle. Deployment is outside this local assessment verification.
 
 ## Architecture overview
 
@@ -452,12 +452,12 @@ Migration tests also use isolated in-memory SQLite for fast coverage. PostgreSQL
 ## Known limitations
 
 - PostgreSQL 19 is installed and running locally. Alembic revision `6a74d923e1f0` was applied to `ticket_booking`; upgrade, downgrade, and re-upgrade were verified on the separate `ticket_booking_test` database. PostgreSQL tests cover constraints, relationships, rollback, cancellation, and concurrent seat operations. This verifies the local development setup, not a deployed production database.
-- The local Git repository has no GitHub remote and currently has no commits. Create and verify the initial commit before preparing a GitHub publication or Git bundle.
+- The local Git repository has an initial commit but no GitHub remote. Configure and verify the intended destination before preparing a GitHub publication or Git bundle.
 - A visible-message transcript for the Codex development thread and the supplied source prompts are in `prompts/`. ChatGPT conversation exports were not available in the connected history; see `prompts/README.md` before claiming all AI sessions are archived.
 
 ## My AI Usage
 
-ChatGPT and Codex were used during development. ChatGPT supplied the project requirements and phase prompts. Codex inspected the repository, implemented and reviewed code, ran tests, and updated documentation. Verify that this list includes every AI tool used to produce project work; add Gemini if it was used. This checkout currently has no commits, so work cannot yet be reviewed phase by phase through Git history.
+ChatGPT and Codex were used during development. ChatGPT supplied the project requirements and phase prompts. Codex inspected the repository, implemented and reviewed code, ran tests, and updated documentation. Verify that this list includes every AI tool used to produce project work; add Gemini if it was used. The new Git history begins with the project as a whole, so it cannot establish the earlier phase-by-phase Red-Green-Refactor sequence.
 
 In this audit, the PostgreSQL-enabled backend run passed all 104 tests, the frontend suite passed all 21 tests, and the frontend production build succeeded. Without `POSTGRES_TEST_DB_NAME`, the backend run passed 92 and skipped the 12 PostgreSQL integration tests. See [`test-report/test-results.txt`](test-report/test-results.txt) for exact commands, environment, and warning details.
 
