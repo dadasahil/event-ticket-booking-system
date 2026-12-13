@@ -29,7 +29,7 @@ Event attendees need one place to find upcoming events, compare ticket availabil
 | Tests | Pytest, Vitest, React Testing Library |
 | Version control | Git |
 
-This checkout now has a local initial commit but no configured GitHub remote. It is not yet published or ready for a verified Git bundle. Deployment is outside this local assessment verification.
+Public repository: [dadasahil/event-ticket-booking-system](https://github.com/dadasahil/event-ticket-booking-system) (`main`). Deployment is outside this local assessment verification.
 
 ## Architecture overview
 
@@ -416,17 +416,97 @@ Create the optimized production bundle with:
 npm run build
 ```
 
-## Screenshots
+## Application Screenshots
 
-Screenshots of the sign-in, sign-out, event discovery, and administrator pages are stored in [`docs/screenshots/`](docs/screenshots/). The account screens render without a database connection. The event and administrator screenshots show the real React pages connected to the local SQLite demonstration API; they do not claim PostgreSQL validation.
+The screenshots below show captured states of the Event Ticket Booking System interface, including account access, event discovery, bookings, and the administrator area. They illustrate the UI only; they are not proof that a particular backend request, database operation, or external sign-in provider succeeded. The `docs/screenshots/` event and admin captures use the local SQLite demonstration API, while other captures show local browser UI states.
 
-![Sign-in page](docs/screenshots/login-page.png)
+### Authentication
 
-![Sign-out page](docs/screenshots/logout-page.png)
+![Email and password sign-in screen](docs/screenshots/login-page.png)
 
-![Event discovery page](docs/screenshots/events-page.png)
+*The sign-in form with email and password fields.*
 
-![Administrator dashboard](docs/screenshots/admin-dashboard.png)
+![Sign-in screen with Google option](screen%20_shorts/Screenshot%202026-12-13%20022907.png)
+
+*The sign-in form also displays a Google sign-in option; the image does not verify OAuth configuration or authentication.*
+
+![Successful sign-out screen](docs/screenshots/logout-page.png)
+
+*The signed-out screen with options to browse events or sign in again.*
+
+### Home and category browsing
+
+![Home page hero and featured event](screen%20_shorts/Screenshot%202026-12-13%20022949.png)
+
+*The home page hero, featured sample event, search entry point, and category shortcuts.*
+
+![Home page category cards](screen%20_shorts/Screenshot%202026-12-13%20023013.png)
+
+*Category cards for concerts, conferences, sports, theatre, and movies.*
+
+![Home page booking steps and featured events](screen%20_shorts/Screenshot%202026-12-13%20023033.png)
+
+*The home page explains the three-step booking flow and shows event filters and featured listings.*
+
+### Event discovery and listings
+
+![Explore events listing with sidebar filters](docs/screenshots/events-page.png)
+
+*The event discovery page with search, category, date, and price filters alongside event cards.*
+
+![Event search filters and event cards](screen%20_shorts/Screenshot%202026-12-13%20023052.png)
+
+*Search and filter controls above event cards with availability labels.*
+
+![Event cards showing film, music, and theatre](screen%20_shorts/Screenshot%202026-12-13%20023114.png)
+
+*A scrolled event listing with film, music, and theatre examples.*
+
+![Event cards showing sports, music, and conference](screen%20_shorts/Screenshot%202026-12-13%20023132.png)
+
+*A different scroll position showing sports, music, and conference event cards.*
+
+![More event cards in the catalogue](screen%20_shorts/Screenshot%202026-12-13%20023158.png)
+
+*Additional event cards and sample listings farther down the catalogue.*
+
+![Final event cards](screen%20_shorts/Screenshot%202026-12-13%20023215.png)
+
+*The last visible theatre and film listings near the end of the catalogue.*
+
+![End of the event listing page](screen%20_shorts/Screenshot%202026-12-13%20023230.png)
+
+*The event-listing footer and final cards; a desktop screenshot notification is also visible.*
+
+![Explore events page at the top of the listings](screen%20_shorts/Screenshot%202026-12-13%20023248.png)
+
+*The Explore Events page with search, category filters, and the first event cards.*
+
+![Explore events filters and more cards](screen%20_shorts/Screenshot%202026-12-13%20023306.png)
+
+*A lower scroll position on the same Explore Events page, showing date and price filters with more cards.*
+
+### My bookings and cancellation state
+
+![My bookings with confirmed and cancelled entries](screen%20_shorts/Screenshot%202026-12-13%20023347.png)
+
+*Booking history showing one confirmed booking, one cancelled booking, and the cancel action for the eligible booking.*
+
+![My bookings at a second scroll position](screen%20_shorts/Screenshot%202026-12-13%20023411.png)
+
+*The same booking-history state captured at a slightly different scroll position.*
+
+### Administrator dashboard
+
+![Administrator dashboard and event form](docs/screenshots/admin-dashboard.png)
+
+*The administrator interface with event totals, event creation fields, poster upload control, and event management actions.*
+
+![Read-only administrator dashboard preview](screen%20_shorts/Screenshot%202026-12-13%20025010.png)
+
+*A signed-out, read-only preview of the administrator dashboard and event catalogue.*
+
+No screenshots in these folders show the registration form, a dedicated event-details page, or a booking-confirmation screen.
 
 
 ## Run backend tests
@@ -452,7 +532,7 @@ Migration tests also use isolated in-memory SQLite for fast coverage. PostgreSQL
 ## Known limitations
 
 - PostgreSQL 19 is installed and running locally. Alembic revision `6a74d923e1f0` was applied to `ticket_booking`; upgrade, downgrade, and re-upgrade were verified on the separate `ticket_booking_test` database. PostgreSQL tests cover constraints, relationships, rollback, cancellation, and concurrent seat operations. This verifies the local development setup, not a deployed production database.
-- The local Git repository has an initial commit but no GitHub remote. Configure and verify the intended destination before preparing a GitHub publication or Git bundle.
+- The project is published at [dadasahil/event-ticket-booking-system](https://github.com/dadasahil/event-ticket-booking-system). The README links are relative so GitHub renders the screenshot files stored in this repository.
 - A visible-message transcript for the Codex development thread and the supplied source prompts are in `prompts/`. ChatGPT conversation exports were not available in the connected history; see `prompts/README.md` before claiming all AI sessions are archived.
 
 ## My AI Usage
